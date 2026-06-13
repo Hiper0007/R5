@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organitza't</title>
+  <style>
+    :root {
+      --fons: #f4f7fb;
+      --superficie: #ffffff;
+      --principal: #1f3c88;
+      --principal-clar: #2f58c9;
+      --text: #1b1f23;
+      --secundari: #5c6670;
+      --vora: #d9e0ea;
+      --accent: #eaf0ff;
+      --ombra: 0 10px 25px rgba(16, 24, 40, 0.08);
+      --radi: 16px;
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--fons);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: #000;
+      color: #fff;
+      padding: 12px 16px;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+      border-radius: 8px;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--superficie);
+      border-bottom: 1px solid var(--vora);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--principal);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+      padding: 0;
+      margin: 0;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      background: #f8faff;
+      border: 1px solid var(--vora);
+      border-radius: 999px;
+      padding: 10px 16px;
+      display: inline-block;
+      min-width: 102px;
+      text-align: center;
+    }
+
+    nav a:hover,
+    nav a:focus-visible,
+    .btn:hover,
+    .btn:focus-visible,
+    .card-link:hover,
+    .card-link:focus-visible {
+      opacity: 0.92;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #111;
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .hero {
+      padding: 48px 0 32px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin: 0 0 16px;
+    }
+
+    .hero-text p {
+      font-size: 1.05rem;
+      color: var(--secundari);
+      margin: 0 0 24px;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--principal);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--principal);
+      border-color: var(--principal);
+    }
+
+    .hero-note {
+      color: var(--secundari);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .panel {
+      background: var(--superficie);
+      border: 1px solid var(--vora);
+      border-radius: var(--radi);
+      box-shadow: var(--ombra);
+      padding: 20px;
+    }
+
+    .mockup-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--principal);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .task-list,
+    .simple-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .task-item,
+    .simple-item {
+      background: #f9fbff;
+      border: 1px solid var(--vora);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .task-item strong,
+    .simple-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .task-item span,
+    .simple-item span {
+      color: var(--secundari);
+      font-size: 0.95rem;
+    }
+
+    .section {
+      padding: 28px 0;
+    }
+
+    .section h2 {
+      font-size: 1.7rem;
+      margin: 0 0 8px;
+    }
+
+    .section > p {
+      margin: 0 0 20px;
+      color: var(--secundari);
+      max-width: 70ch;
+    }
+
+    .cards,
+    .two-columns {
+      display: grid;
+      gap: 18px;
+    }
+
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .two-columns {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+      background: var(--superficie);
+      border: 1px solid var(--vora);
+      border-radius: var(--radi);
+      padding: 20px;
+      box-shadow: var(--ombra);
+      height: 100%;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+      color: var(--principal);
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--secundari);
+    }
+
+    .card-link {
+      text-decoration: none;
+      font-weight: 700;
+      color: var(--principal);
+    }
+
+    .cta {
+      margin: 28px 0 36px;
+      background: linear-gradient(135deg, var(--principal), var(--principal-clar));
+      color: #fff;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: var(--ombra);
+    }
+
+    .cta-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cta h2 {
+      margin: 0 0 10px;
+      font-size: 1.8rem;
+    }
+
+    .cta p {
+      margin: 0;
+      max-width: 55ch;
+      opacity: 0.95;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--principal);
+    }
+
+    footer {
+      border-top: 1px solid var(--vora);
+      background: var(--superficie);
+      padding: 18px 0 28px;
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--secundari);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .cards,
+      .two-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .header-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding-top: 28px;
+      }
+
+      nav ul {
+        gap: 12px;
+      }
+
+      nav a,
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .cta {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contingut">Saltar al contingut principal</a>
+
+  <header>
+    <div class="container header-wrap">
+      <a class="logo" href="#inici" aria-label="Anar a l'inici">Organitza't</a>
+      <nav aria-label="Navegació principal">
+        <ul>
+          <li><a href="#funcions">Funcions</a></li>
+          <li><a href="#espais">Espais</a></li>
+          <li><a href="#comencar">Començar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contingut">
+    <section class="hero" id="inici">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>Organitza les teves tasques d'una manera clara i ràpida</h1>
+          <p>Una pàgina principal senzilla per veure el que tens pendent, separar les teves prioritats i començar el dia amb tot a mà.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#comencar">Comença ara</a>
+            <a class="btn btn-secondary" href="#funcions">Veure funcions</a>
+          </div>
+          <p class="hero-note">Pensada per consultar-la bé tant des de mòbil com des d'ordinador.</p>
+        </div>
+
+        <aside class="panel" aria-label="Vista prèvia de tasques d'avui">
+          <div class="mockup-head">
+            <strong>Avui</strong>
+            <span class="tag">3 pendents</span>
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <strong>Entregar la pràctica de web</strong>
+              <span>Abans de les 19.00 h</span>
+            </li>
+            <li class="task-item">
+              <strong>Preparar apunts per a classe</strong>
+              <span>Matí</span>
+            </li>
+            <li class="task-item">
+              <strong>Revisar el calendari</strong>
+              <span>Tarda</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="funcions">
+      <div class="container">
+        <h2>Funcions principals</h2>
+        <p>La pantalla principal mostra només el que necessites veure ràpidament quan entres.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Tasques prioritàries</h3>
+            <p>Veus primer el que has de fer abans i pots tenir clar què és urgent.</p>
+            <a class="card-link" href="#comencar">Obrir l'espai</a>
+          </article>
+
+          <article class="card">
+            <h3>Accés ràpid</h3>
+            <p>Els botons principals estan a la part superior perquè siguin fàcils de trobar.</p>
+            <a class="card-link" href="#inici">Tornar amunt</a>
+          </article>
+
+          <article class="card">
+            <h3>Vista clara</h3>
+            <p>Els blocs tenen espai entre ells i una lectura simple per no carregar massa la pàgina.</p>
+            <a class="card-link" href="#espais">Veure més</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="espais">
+      <div class="container">
+        <h2>Espais de la pantalla</h2>
+        <p>El contingut està separat en diferents zones perquè sigui fàcil distingir cada apartat.</p>
+        <div class="two-columns">
+          <article class="card">
+            <h3>Zona inicial</h3>
+            <p>La primera part presenta el títol principal, un petit text i els botons d'acció més visibles.</p>
+            <ul class="simple-list">
+              <li class="simple-item">
+                <strong>Títol destacat</strong>
+                <span>Fa de presentació principal.</span>
+              </li>
+              <li class="simple-item">
+                <strong>Botons visibles</strong>
+                <span>Permeten moure's per la pàgina fàcilment.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Zona d'informació</h3>
+            <p>A sota hi ha altres blocs amb informació resumida per continuar navegant sense perdre't.</p>
+            <ul class="simple-list">
+              <li class="simple-item">
+                <strong>Targetes separades</strong>
+                <span>Cada targeta mostra una idea concreta.</span>
+              </li>
+              <li class="simple-item">
+                <strong>Part final</strong>
+                <span>L'últim bloc tanca la pàgina i convida a començar.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="comencar">
+      <div class="cta">
+        <div class="cta-wrap">
+          <div>
+            <h2>Prepara el teu dia en un sol lloc</h2>
+            <p>Accedeix ràpidament a la teva vista principal i comença amb una organització més simple.</p>
+          </div>
+          <a class="btn btn-light" href="#inici">Tornar a l'inici</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>Organitza't</span>
+    </div>
+  </footer>
+</body>
+</html>
